@@ -1,0 +1,2439 @@
+\n===== PAGE 1 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+0  
+  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+    
+MODELING 
+ 
+AND 
+SIMULATION \n===== PAGE 2 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+1 
+ 
+  
+  
+Contents  
+Chapter 1...................................................................................................3 
+1.1 Introduction .................................................................................................................. 3 
+1.2 Goal of Modeling and Simulation ................................................................................. 3 
+1.3 When Simulation is the Appropriate Tool? ................................................................... 4 
+1.4 When Simulation is NOT Appropriate Tool? ................................................................ 4 
+1.5 Advantage of simulation .............................................................................................. 4 
+1.6 Disadvantage of simulation ......................................................................................... 5 
+1.7 Examples for systems can be simulated. ................................................................. 5 
+1.8 Systems .................................................................................................................... 5 
+1.8.1 System Environment ............................................................................................. 6 
+1.8.2 Components of a System ...................................................................................... 7 
+1.9 Classification of a System ........................................................................................ 8 
+1.9.1 Classification According to the Complexity of the System................................... 10 
+1.10 Steps in simulation study ...................................................................................... 12 
+Chapter 2 ......................................................................................................................... 15 
+2. Probability as Using in Simulation ................................................................................ 15 
+2.1 Random (Statistical) Experiment ............................................................................ 15 
+2.2 Conditional Probability ............................................................................................ 18 
+2.3 Discrete Random Variables ..................................................................................... 20 
+2.4 probability mass function ........................................................................................ 20 
+2.5 Cumulative Distribution ........................................................................................... 21 
+2.6 Mean and Variance ................................................................................................. 22 
+2.7 Continuous Random Variable ................................................................................. 22 
+2.8 Probability Density Function ................................................................................... 24 
+2.9 Cumulative Distribution Function ............................................................................ 24 
+ \n===== PAGE 3 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+2  
+Chapter 3 ......................................................................................................................... 28 
+3 Queueing Simulation .................................................................................................... 28 
+3.1 Introduction ............................................................................................................. 28 
+3.2 Description of Queuing System .............................................................................. 28 
+3.2.1 Queuing System State ......................................................................................... 31 
+3.3 Simulation a Single-Server Queue ......................................................................... 31 
+3.4 Simulation a Multi-Server Queue ............................................................................ 36 
+Chapter 4 ......................................................................................................................... 43 
+4. Inventory Simulation .................................................................................................... 43 
+4.1 Introduction ............................................................................................................. 43 
+4.2 Simulation of Inventory System .............................................................................. 43 
+Chapter 5 ......................................................................................................................... 50 
+5. Random-Number Generation .................................................................................... 50 
+5.1 introduction ............................................................................................................. 50 
+5.2 Generation of PRNs. .............................................................................................. 52 
+5.3 Techniques for PRNG .............................................................................................. 52 
+5.3.1 Middle-Square (midsquare) Method .................................................................... 52 
+5.3.2 Linear Congruential Generators (LCG) ............................................................... 54 
+5.4 Tests of PRNG ......................................................................................................... 56 
+5.4.1 Kolmogorov-Smirnov (K-S) Test ........................................................................... 57 
+5.4.2 Chi-Square  Test .................................................................................................. 59 
+5.4.3 Autocorrelation .................................................................................................... 63 
+Chapter 6 ......................................................................................................................... 69 
+6. Input modeling ............................................................................................................. 69 
+6.1 Data collection ........................................................................................................... 69 
+6.2 Useful Probability Distributions. .............................................................................. 71 
+6.3 Choosing a standard theoretical distribution. ......................................................... 71 
+6.4 Histogram ............................................................................................................... 78 
+References ...................................................................................................................... 86 
+ \n===== PAGE 4 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+3 
+   
+ 
+Chapter 1  
+1.1 Introduction  
+The system is something in the real world we are interested in. Often, it is something 
+complicated, so we must decide which details can be simplified or abstracted away.    
+ There result of abstraction is a model that includes the features we think are 
+essential. A model can be represented in the form of diagrams and equations, 
+which can be used for mathematical analysis. It can also be implemented in the 
+form of a computer program, which can run simulations. 
+• A simulation is the imitation of the operation of a real - world process or 
+system over time. 
+• A model is a simplification of a real system. 
+• Modeling is the process of representing a system with a specific tool to 
+study its behavior. 
+• A model can be: 
+ Analytic: when a mathematical approach is feasible. 
+ Simulation: model used for complex systems. 
+ Experimental: when the real system already exists. 
+• The result of analysis and simulation can be a prediction about what the 
+system will do, an explanation of why it behaves the way it does, or a design 
+intended to achieve a purpose. 
+• We can validate predictions and test designs by taking measurements from 
+the real world and comparing the data we get with the resul ts from 
+analysis and simulation. 
+1.2 Goal of Modeling and Simulation 
+• A model can be used to investigate a wide verity of “what if” 
+questions about real-world system. 
+- Potential changes to the system can be simulated and predicate their 
+impact on the system. 
+- Find adequate parameters before implementation. 
+• So, simulation can be used as 
+- Analysis tool for predicating the effect of changes. \n===== PAGE 5 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+4  
+- Design tool to predicate the performance of new system. 
+• It is better to do simulation before implementation. 
+1.3 When Simulation is the Appropriate Tool? 
+- Simulation enable the study of internal interaction of a subsystem with complex 
+system. 
+- Environmental changes can be simulated and find their effects. 
+- A simulation model help us to gain knowledge about improvement of system. 
+- Finding important input parameters with changing simulation inputs. 
+- Simulation can be used with new design before implementation. 
+- Simulating different capabilities for a machine can help determine the 
+requirement. 
+- Risky: Risk involved in experimentation is another factor. In some systems there is 
+a risk of damaging the system, or a risk of life. 
+- A plan can be visualized with animated simulation. 
+- The modern system is too complex that its internal interaction can be treated only 
+by simulation. 
+- Too expensive: Experimenting with a real system is an extremely costly affair. 
+o For example, the physical experimentation of a complex 
+system like the satellite system is quite expensive and time- 
+consuming. 
+1.4 When Simulation is Not Appropriate? 
+- When the problem can be solved by common sense. 
+- When the problem can be solved analytically. 
+- If it is easier to perform direct experiments. 
+- If cost exceed savings. 
+- If resource or time are not available. 
+ 
+ 
+1.5 Advantages of Simulation 
+• Hypotheses about how or why certain phenomena occur can be tested for 
+feasibility. 
+• Time can be compressed or expanded to allow for a speed -up or slow-down \n===== PAGE 6 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+5 
+of the phenomena. 
+• Insight can be obtained about the interaction of variables. 
+• Insight can be obtained about the importance of va riables to the 
+performance of the system. 
+• New hardware designs, physical layouts, transportation systems, and so on 
+can be tested easily. 
+• A simulation study can help in understanding how the system operates. 
+• “ What if ” questions can be answered. This is u seful in the design of new 
+systems. 
+1.6 Disadvantages of Simulation 
+• Model building requires special training. 
+• Simulation results can be difficult to interpret. 
+• Simulation modeling and analysis can be time consuming and expensive. 
+• Simulation is used in some cases when an analytical solution is possible. 
+1.7 Examples for systems can be simulated. 
+1 Networks 
+2 Military Applications 
+3 Call centers  
+4 Manufacturing applications 
+5 Healthcare 
+6 Roade Traffic 
+7 Crowd flow 
+8 Airport 
+9 Car garage 
+10 Banking 
+11 Trains station 
+12 Gas station 
+  
+1.8 Systems 
+The term system is derived from the Greek word systema, which means an organized 
+relationship among functioning units or components. It is used to describe almost any 
+ordered arrangement of ideas or construct. 
+A system is any set of interrelated components acting together to achieve a common 
+objective. 
+A system is defined as a group of objects that are joined in some regular interaction or 
+interdependence toward the accomplishment of some purpose. 
+• The collection of entities that compose a system for one study might be only \n===== PAGE 7 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+6  
+a subset of another larger system. 
+ For example, if one wants to study a banking system to determine 
+the number of tellers needed to provide adequate service for 
+customers who want  just to encash or deposit, the system can be 
+defined to be that portion of the bank comprising of the tellers and 
+the customers. Additionally, if, the loan officer and the safety deposit 
+counters are to be included, then the definition of the system must 
+be more inclusive accordingly. 
+1.8.1 System Environment 
+• A system is characterized by the following attributes: 
+o System boundary. 
+o System components and their interactions. 
+o Environment. 
+ 
+ 
+• A system is often affected by changes occurring outside the system. Such 
+changes are said to occur in the system environment. 
+ Factory : Arrival orders 
+Effect of supply on demand: relationship between factory output 
+and arrival (activity of system). 
+ Banks : Arrival of customers 
+• In modeling systems, it is necessary to decide  on the boundary between the 
+system (i.e., part of system) and its environment. This decision may depend on 
+the purpose of the study. \n===== PAGE 8 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+7 
+• System component is a fundamental building block. It  is quite easy to find the 
+input–output relations for the system components with the help of some 
+fundamental laws of physics, which is called the mathematical model for 
+components. It may be written in the form of difference or differential 
+equations. They are simple and easily understandable. 
+• A living organism is a system. Organisms are open systems: they cannot survive 
+without continuously exchanging matter and energy with their environment. 
+When we separate a living organism from its surrounding, it will die shortly due 
+to lack of oxygen, water, and food. 
+• This inte raction has two components: input, that is, what enters the system 
+from outside the boundary, and output, that is, what leaves the system 
+boundary to the environment. 
+• In order to speak about the inside and the outside of a system, we need to be 
+able to distinguish between the system and its environment, which is in general 
+separated by a boundary (for example, living systems, skin  is the boundary). 
+The output of a system is generally a direct or indirect result to a given input. 
+ 
+• Every system consists of subsystem or components at lower levels and 
+supersystems at higher levels. 
+ 
+1.8.2 Components of a System 
+• An entity is an object of interest in the system. 
+ Machines in factory.\n===== PAGE 9 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+8  
+ Customers in Bank.
+• An attribute is a property of an entity. 
+ Speed, capacity.
+ Balance in customer accounts.
+• An activity represents a time period of specified length. 
+ Welding, stamping.
+ Making deposits.  
+• The state of a system is defined to be that collection of variables necessary to 
+describe the system at any time, relative to the objectives of the study. 
+o Status of machine (busy, idle, down,…)
+o In the study  of a bank, possible state variables are the number of 
+busy tellers, the number of customers waiting in line or being 
+served, and the arrival time of the next customer .
+• An event is defined as an immediate occurrence that might change the state of 
+the system. The term endogenous is used to describe activities and events 
+occurring within a system, and the term exogenous is used to describe activities 
+and events in the environment that affect the system. 
+o In the bank study, the arrival of a customer is an exogenous event, 
+and the completion of service of a customer is an endogenous event.
+• Examples of entities, attributes, activities, events, and state variables for 
+several systems. 
+ 
+1.9 Classification of a System 
+• Systems can be classified based on time frame, type of measurements 
+taken, type of interactions, nature, type of components, etc. 
+• According to the Time Frame: 
+ \n===== PAGE 10 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+9 
+ Discrete
+ Continuous
+ Hybrid 
+A discrete system: 
+The state variable(s) change only at discrete points in time, for example, queuing systems 
+(bank, telephone network, traffic lights, machine). 
+
+ 
+A continuous system: 
+The state variable(s) change continuously over time. An example is the head of 
+water behind a dam, solar system, charging a battery. 
+ 
+  A hybrid system: 
+A hybrid system is a combination of continuous and discrete dynamic system behavior. A 
+hybrid system has the benefit of encompassing a larger class of systems within its 
+structure, allowing more flexibility in modeling continuous and discrete dynamic 
+phenomena, for example, traffic along a road with traffic lights. 
+ 
+ 
+ \n===== PAGE 11 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+10  
+ 
+ 
+1.9.1 Classification According to the Complexity of the System: 
+ 
+Physical systems: 
+• Physical systems can be defined as systems whose variables can be 
+measured with physical devices that are quantitative such as electrical 
+systems, mechanical systems, computer systems, hydraulic systems, 
+thermal systems, or a combination of these systems. 
+• Physical system is a collection of components, in which each component has its 
+own behavior, used for some purpose. These systems are relatively less 
+complex. 
+Conceptual systems: 
+• Conceptual systems are those systems in which all the measurements are 
+conceptual or imaginary and in qualitative form as in psychological 
+systems, social systems, health care systems, and economic systems. These 
+are complex systems. 
+ 
+ 
+ 
+ 
+ 
+ 
+Transportation system \n===== PAGE 12 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+11 
+ 
+ 
+ 
+Esoteric systems: 
+• Esoteric systems are the systems in which the measurements are not 
+possible with physical measuring devices. The complexity of these systems 
+is of highest order. 
+Systems will be divided into three classes according to the degree of 
+interconnection of events. 
+• Independent 
+• Cascaded 
+• Coupled 
+ 
+Independent system: 
+• If the events have no effect upon one another, then the system is 
+classified as independent. 
+Cascaded system: 
+• If the effects of the events are unilateral (that is, part A affects part B, B 
+affects C, C affects D, and not vice versa), the system is classified as 
+cascaded. 
+Coupled system: 
+• If the events mutually affect each other, the system is classified as 
+coupled. 
+• Systems can be classified according to the Nature and Type of 
+Components. 
+• Static or dynamic components 
+• Linear or nonlinear components 
+• Deterministic or stochastic components 
+• Continuous-time and discrete-time systems 
+• Others… 
+Static or dynamic components 
+• A static simulation model, sometimes called a Monte Carlo simulation, 
+represents a system at a particular point in time. 
+Dynamic simulation models represent systems as they change over time. The \n===== PAGE 13 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+12  
+simulation of a bank from 9:00A.M. to 4:00P .M. is an example of a dynamic 
+simulation. 
+Deterministic or stochastic components 
+• Simulation models that contain no random variables are classified  as 
+deterministic. No probabilistic component in the system. 
+• A stochastic simulation model has one or more random variables as inputs. 
+Some components of the system have a probabilistic behavior (Random 
+variable, event probability). Example: Queuing systems. 
+ 
+ 
+1.10 Steps in a Simulation Study 
+1. Problem formulation 
+2. Setting of objectives and overall project plan 
+3. Model conceptualization 
+4. Data collection 
+5. Model translation 
+6. Verified? 
+7. Validated? 
+8. Experimental design 
+9. Production runs and analysis 
+10. More runs? 
+11. Documentation and reporting 
+12. Implementation 
+ 
+1. Problem formulation 
+Every study should begin with a statement of  
+The problem. If the statement is provided by  
+The policymakers or those that have the problem,  
+The analyst must ensure that the problem being  
+Described is clearly understood.  
+If a problem statement is being developed by the analyst,  
+It is important that the policymakers understand and agree with the formulation. 
+ 
+2. Setting of objectives and overall project plan 
+The objectives indicate the questions to be answered by simulation. At this point, a     
+determination should be made concerning whether simulation is the appropriate \n===== PAGE 14 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+13 
+methodology for the problem as formulated and the objectives as stated. 
+ 
+3. Model conceptualization 
+It is best to start with a simple model and build toward greater complexity. However, 
+the model complexity need not exceed that required to accomplish the purposes for 
+which the model is intended. 
+It is advisable to involve the model user  in model conceptualization. Involving 
+the model user will both enhance the quality of the resulting model and increase 
+the confidence of the model user in the application of the model. 
+4. Data collection 
+There is a constant interplay between the construction of the model and the 
+collection of the needed input data. As the complexity of the model changes, the 
+required data elements can also change. Also, since data collection takes such a large 
+portion of the total time required to perform a simula tion, it is necessary to begin as 
+early as possible, usually together with the early stages of model building. 
+5. Model translation 
+Most real -world systems result in models that require a great deal of information 
+storage and computation, so the model must  be entered into a computer -
+recognizable format. We use the term program even though it is possible, in many 
+instances, to accomplish the desired result with little  or no  actual coding. The 
+modeler must decide whether to program the model in a simulation language or to 
+use special-purpose simulation software. 
+6. Verified? 
+Did we build the model right? 
+Verification pertains to the computer  program that has been prepared for the 
+simulation model. Is the computer  program performing properly? With complex 
+models, it is difficult, if not impossible; to translate a model successfully in its entirety 
+without a good deal of debugging; if the input parameters and logical structure of the 
+model are correctly represented in the computer, verification has been completed. 
+7. Validated? 
+Did we build the right model? 
+Validation usually is achieved through the calibration of the model, an iterative 
+process of comparing the model against actual system behavior and using the conflict 
+between the two, and the insights gained, to improve the model. This process is 
+repeated until model accuracy is judged acceptable. 
+ 
+ 
+ \n===== PAGE 15 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+14  
+8. Experimental design 
+The alternatives that are to be simulated must be determined. Often, the 
+decision concerning which alternatives to simulate will be a function of runs that 
+have been completed and analyzed. For each system design that is simulated, 
+decisions need to be made concerning the length of the initialization period, the 
+length of simulation runs, and the number of replications to be made of each 
+run. 
+ 
+ 
+9. Production runs and analysis 
+Production runs and their subsequent analysis are used to estimate measures of 
+performance for the system designs that are being simulated. 
+ 
+10. More runs? 
+Given the analysis of runs that have been completed, the analyst determines 
+whether additional runs are needed and what design those additional experiments 
+should follow. 
+ 
+11. Documentation and reporting  
+There are two types of documentation: program and progress. 
+Program documentation is necessary for numerous reasons. 
+ If the program is going to be used again by the same or different 
+analysts, it  could be necessary to understand how the program 
+operates. 
+ Also, if the program is to be modified by the same or a different 
+analyst. 
+Progress reports provide the important, written history of a simulation project. 
+Project reports give a chronology of work done and decisions made. 
+“it is better to work with many intermediate milestones than with one absolute 
+deadline.” 
+Possibilities prior to the final report include a model specification, prototype 
+demonstrations, animations, training results, intermedi ate analyses, program 
+documentation, progress reports, and presentations. 
+12. Implementation 
+The success of the implementation phase depends on how well the previous eleven steps 
+have been performed. 
+ 
+ \n===== PAGE 16 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+15 
+ 
+ Chapter 2 
+2. Probability as Using in Simulation 
+Simulation, as a powerful tool in various fields, relies heavily on the integration of 
+probability theory to model and analyze the inherent uncertainties present in real -
+world systems. Probability serves as the mathematical language that enables us to 
+capture, quantify, and simulate the inherent randomness and variability within 
+complex systems. 
+At its core, simulation involves creating a computer model that imitates the 
+behavior of a real or hypothetical system. In many real -world scenarios, outcomes 
+are not deterministic; they are influenced by random events or uncertain factors. 
+Probability, with its principles and distributions, becomes instrumental in 
+representing and addressing this uncertainty within the simulated environment. 
+2.1 Random (Statistical) Experiment  
+An experiment < with known outcomes > whose outcome cannot  be predicted with 
+certainty, before the experiment is run. 
+ 
+ 
+ 
+  the roll of a dice                                                           The toss of (flipping) a coin 
+ Sample Space (𝑺���): 
+ Set of ALL possible outcomes of a random experiment. 
+ A sample space is discrete if it consists of a finite or countable infinite 
+set of outcomes. 
+ A sample space is continuous if it contains an interval (either finite or 
+\n===== PAGE 17 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+16  
+infinite) of real numbers. 
+ Set of ALL possible outcomes of a random experiment. 
+                                                    𝑆 = {1,2,3,4,5,6} 
+ 
+                                                                                                              
+ 
+                                                                                                                The roll of a dice 
+Example1: 
+Find the sample space for the random experiments (flipping) a coin of 
+two times? 
+Answer: 
+𝑆������ =��� {𝐻���𝐻���,���𝐻���𝑇���,���𝑇���𝐻���,���𝑇���𝑇���} 
+ 
+Tree Diagrams: 
+Sample spaces can also be described graphically with tree diagrams. 
+𝑆������ =��� {𝐻���𝐻���,���𝐻���𝑇���,���𝑇���𝐻���,���𝑇���𝑇���} 
+ 
+ 
+ 
+Each outcome in a sample space is called an element 
+or a member of the sample space, or simply a sample 
+point. 
+\n===== PAGE 18 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+17 
+Example3: 
+Consider an experiment that selects a cell phone camera and records the recycle time of 
+a flash (the time taken to ready the camera for another flash). 
+ 
+ 
+Event (𝑬���): 
+A result of none , one , or more outcomes in the sample space. An event is a subset of the 
+sample space of a random experiment. 
+𝑆 = {1,2,3,4,5,6} 
+𝐸 = {2,4,6} 
+ 
+ 
+Probability is used to quantify the  likelihood, or chance, that an outcome of a 
+random experiment will occur. 
+“The chance of rain today is 30%” is a statement that quantifies our feeling about 
+the possibility of rain. 
+-The likelihood of an outcome is quantified by assigning a number from the interval [0, 1] 
+to the outcome (or a percentage from 0 to 100%). 
+- Higher numbers indicate that the outcome is more likely than lower numbers. A 0 
+indicates an outcome will not occur . A probability of 1 indicates that an outcome will 
+occur with certainty. 
+Equally Likely Outcomes: 
+Whenever a sample space consists of  𝑁��� possible outcomes that are equally likely, the 
+probability of each outcome is 1/𝑁���. 
+ 
+ 
+ 
+ 
+Even Numbers 
+\n===== PAGE 19 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+18  
+ 
+Example1: 
+A dice is rolled once. What is the probability of the Event that contains a prime 
+number from the sample space? 
+ 
+2.2 Binary Numbers  
+ 
+ 
+Example2: 
+A coin is tossed twice. What is the probability that at least 1 head occurs? 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Probability of an Event: 
+For a discrete sample space, the probability of an event 𝐸, denoted as (𝐸), equals the 
+sum of the probabilities of the outcomes in 𝐸. 
+Example3: 
+A dice is loaded in such a way that an even number is twice as likely to occur as an odd 
+number. If 𝐸 is the event that a number less than 4 occurs on a single toss of the dice, 
+find (𝐸). 
+ 
+\n===== PAGE 20 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+19 
+ 
+ 
+ 
+ 
+2.2 Conditional Probability  
+Sometimes probabilities need to be reevaluated as additional information becomes 
+available. The probability of an event 𝐵 under the knowledge that the outcome will 
+be in event 𝐴 is denoted as 
+ 
+ 
+And this is called the conditional probability of 𝐵 given 𝐴. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 21 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+20  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+2.3 Discrete Random Variables 
+Random Variable 
+• Is a function that assigns a real number to each outcome in the sample space 
+of random experiment. Denoted by an uppercase letter such as X 
+A Discrete Random Variable 
+• Is a random variable with a finite (or countable infinite) range. 
+• The possible values of X may be listed as 𝑥���1,���𝑥���2,���.���.���. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+2.4 probability mass function 
+ 
+ 
+ 
+ 
+\n===== PAGE 22 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+21 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+2.5 Cumulative Distribution 
+The cumulative distribution function (cdf), denoted by (𝑥���), measures the probability 
+that the random variable 𝑋��� assumes a value less than or equal to 𝑥���, that is,      
+ 
+ 
+ 
+\n===== PAGE 23 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+22  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+2.6 Mean and Variance 
+• Two numbers are often used to summarize a probability distribution for a random 
+variable X. The mean is a measure of the center or middle of the probability 
+\n===== PAGE 24 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+23 
+distribution and the variance is a measure of the dispersion, or variability in the 
+distribution. 
+Mean, Variance, and Standard deviation 
+ 
+ 
+ 
+ 
+    
+\n===== PAGE 25 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+24  
+2.7 Continuous Random Variable 
+If the range space 𝑅���𝑋��� of the random variable 𝑋��� is an interval or a collection of intervals, 
+𝑋��� is called a continuous random variable. A continuous random variable has a probability 
+of 0 of assuming exactly any of its values. Consequently, its probability distribution cannot 
+be given in tabular form. 
+Example: 
+ If we talk about the probability of selecting a person who is at least 163 centimeters but 
+not more than 165 centimeters tall. Now we are dealing with an interval rather than a 
+point value of our random variable. 
+ 
+ 
+ 
+ 
+ 
+ 
+2.8 Probability Density Function 
+ 
+ 
+\n===== PAGE 26 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+25 
+ 
+ 
+ 
+   
+ 
+ 
+ 
+ 
+Answer: 
+ 
+ 
+ 
+ 
+ 
+ 
+3) 𝑷������(  = 𝟑���) 
+ 𝑷������(  = 3) = 0 
+\n===== PAGE 27 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+26  
+ 
+ 
+2.9 Cumulative Distribution Function 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 28 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+27 
+ 
+ 
+ 
+Answer: 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 29 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+28  
+ Chapter 3 
+3 Queueing Simulation 
+Queueing simulation is a valuable application of probability and simulation 
+techniques in various fields, including operations research, computer science, 
+telecommunications, and more. It involves modeling and analyzing systems where 
+entities, such as customers or tasks, arrive, wait in a queue, and are served by on e 
+or more servers.  
+3.1 Introduction  
+Queueing Model:  
+ Simulation is often used in the analysis of queueing models. In a simple but typical 
+queueing model, customers arrive from time to time and join a queue (waiting line), 
+are eventually served, and finally leave the system. 
+• Queueing models, whether solved  mathematically or analyzed through 
+simulation, provide the analyst with a powerful tool for designing and evaluating 
+the performance of queueing systems. 
+ • Typical measures of system performance include server utilization (percentage of 
+time a server is busy), length of waiting lines, and delays of customers. 
+• Quite often, when designing to improve a queueing system, the analyst (or 
+decision maker) is involved in tradeoffs between server utilization and customer 
+satisfaction in terms of line lengths and delays. 
+3.2 Description of Queuing System 
+• The key elements of a queueing system are the customers and servers. 
+• The term customer can refer to people, machines, trucks, mechanics, patients, 
+airplanes, e-mail, cases, or orders— anything that arrives at a facility and requires 
+service. 
+• The term server might refer to receptionists, repair personnel, mechanics, 
+medical personnel, runways at an airport, automatic packers, order pickers, or 
+CPUs in a computer —any resource (person, machine, etc.) that provides t he 
+requested service. 
+Queueing System: 
+1 The Calling Population. 
+2 System Capacity. 
+3 The Arrival Process. 
+4 Queue Behavior and Queue Discipline. \n===== PAGE 30 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+29 
+5 Service Times and the Service Mechanism. 
+1) The Calling Population: 
+• Also called: Input source (source of customers). 
+• The population of potential customers, referred to  as the calling population, 
+may be assumed to be finite or infinite. 
+• Infinite size: 
+ Simulation assumptions: If a unit leaves the calling population and joins 
+the waiting line or enters service, there is no change in the arrival rate 
+of other units that may need service. 
+ Most simulated models. 
+• Finite size: 
+ Less common and complicates the simulation. 
+The main difference between finite and infinite population models is how the 
+arrival rate is defined. In an infinite population model, the arrival rate (i.e., the 
+average number of arrivals per unit of time) is not affected by the number of 
+customers who have left the calling population and joined the queueing system. 
+2) System Capacity: 
+• Is the maximum number of units that can be accommodated in the system. 
+• In many queueing systems, there is a limit to the  number of customers that 
+may be in the waiting line or system. 
+• It’s unlimited capacity if the system can accommodate any number of units in 
+the waiting line. 
+3) The Arrival Process: 
+The arrival process for infinite-population models is usually characterized in terms 
+of interarrival times of successive customers. Arrivals may occur at scheduled 
+times or at random times. When at random times, the interarrival times are 
+usually characterized by a probability distribution. 
+ 
+ 
+ 
+4) Queue Behavior and Queue Discipline: 
+• Queue behavior refers to the actions of customers while in a queue waiting 
+for service to begin. In some situations, there is a possibility  that incoming 
+customers will balk (leave when they see that the line is too long), renege 
+(leave after being in the line when they see that the line is moving too 
+slowly), or jockey (move from one line to  another if they  think they have 
+chosen a slow line). 
+• Queue discipline refers to the logical ordering of customers in a queue and \n===== PAGE 31 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+30  
+determines which customer will be chosen for service when a server 
+becomes free. 
+• Common queue disciplines include first -in-first-out (FIFO), last -in-first-out 
+(LIFO), service in random  order (SIRO), shortest processing time first (SPT), 
+and service according to priority (PR). 
+5) Service Times and the Service Mechanism: 
+• The service times of successive arrivals are denoted by 𝑆���1, 𝑆���2, 𝑆���3, . . . . They 
+may be constant or of random duration. In the latter case, {𝑆���1, 𝑆���2, 𝑆���3, . . . } is 
+usually characterized as a sequence of independent and identically distributed 
+random variables. 
+• In addition, in some systems, service times depend upon the time of day  or 
+upon the length of the waiting line. 
+• A queueing system consists of a number of service centers and 
+interconnecting queues. Each service center consists of some number of 
+servers, 𝑐���, working in parallel; that is, upon getting to the head of the line, a 
+customer takes the first available server. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Service Times and the Service Mechanism: 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 32 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+31 
+A notational system for parallel server systems: A/B/c/N/K. These letters represent 
+the following system characteristics: 
+ 
+3.2.1 Queuing System State 
+The quantities (variables) that collectively completely describe the system at any 
+given instant from the viewpoint of the study objectives: 
+ Number of units in the system: How many units are currently in 
+the queue or being processed by the server. 
+ Status of server (idle, busy): Is the server(s) busy with processing 
+some units or idle waiting for a job. 
+3.3 Simulation a Single-Server Queue 
+The following table was designed as a simulation table specifically for a single-channel 
+queue that serves customers on a first-in–first-out (FIFO) basis. \n===== PAGE 33 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+32  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+    
+ 
+ 
+ 
+ 
+\n===== PAGE 34 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+33 
+ Distribution of Time between Arrivals 
+ 
+ 
+Time-Between-Arrivals Determination 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 35 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+34  
+Service Time Distribution 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Some of the findings from the simulation are as follows: 
+ 
+ 
+ 
+\n===== PAGE 36 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+35 
+ 
+This result can be compared with the expected service time by finding the mean 
+of the service-time distribution using the equation: 
+ 
+ 
+   \n===== PAGE 37 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+36  
+ 
+3.4 Simulation a Multi-Server Queue 
+Queueing Model: 
+Suppose that there are c channels operating in parallel. Arrivals will join a single 
+queue and enter the first available service channel. 
+ 
+Example: Call Center: 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 38 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+37 
+• Consider a Call Center where technical personnel take calls and provide 
+service. 
+• Two technical support people (2 server) exists: 
+ Able more experienced, provides service faster, 
+ Baker newbie, provides service slower . 
+• Rule: 
+ Able gets call if both people are idle. 
+-Interarrival distribution of calls for technical support 
+ 
+The simulation: 
+The problem is to find how well the current arrangement is working. To estimate the 
+\n===== PAGE 39 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+38  
+system measures of performance, a simulation of 1 hour of operation is made. A 
+longer simulation would yield more reliable results, but for purposes of illustration al-
+hour period has been selected. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 40 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+39 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 41 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+40  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+one second. It could be programmed to perform complex sequences of operations, 
+and this included loops, branches and subroutines.  
+There were problems initially with the reliability of ENIAC, as several vacuum tubes  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 42 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+41 
+ 
+The analysis of simulation table results in the following: 
+1- Over the 62-minute period Able was busy 90% of the time. 
+2- Baker was busy only 69% of the time. The seniority rule keeps Baker 
+less busy (and gives Able more tips). 
+3- Nine of the 26 arrivals (about 35%) had to wait. The average waiting 
+time for all customers was only about 0.42 minute (25 seconds), which 
+is very small. 
+4- Those nine who did have to wait only waited an average of 1.22 minutes, 
+which is quite low. 
+5- In summary, this system seems well balanced. One server cannot handle 
+all the calls, and three servers would probably be too many. Adding an 
+additional server would surely reduce the waiting time to ne arly zero. 
+However, the cost of waiting would have to be quite high to justify an 
+additional server. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 43 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+42  
+400 simulation trials of 100 caller: 
+1- Average waiting time = 2 minutes. 
+2- Average waiting time = 1.7 minutes. 
+3- Average waiting time = 1.9 minutes. 
+4- Average waiting time = 2.5 minutes. 
+5- Average waiting time = 1.5 minutes. 
+… 
+             400. Average waiting time = 2.7 minutes. 
+400 simulation trials of 100 caller: 
+• 80.5% of callers had delay up to 1 minute. 
+• 19.5% of callers had delay more than 1 minute. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ \n===== PAGE 44 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+43 
+ 
+Chapter 4 
+4. Inventory Simulation 
+Inventory simulation is a crucial aspect of operations management and supply chain 
+analysis. It involves creating computer models to mimic and analyze the dynamics of 
+inventory systems, helping  organizations optimize their stock levels, reduce costs, 
+and enhance overall efficiency.  
+4.1 Introduction   
+Inventory System: 
+ • N: Periodic review length (months/days).  
+• M: Standard inventory level. 
+ •Qi : Quantity of order i to fill up to M.  
+    ➢ In this example, Lead Time is zero. 
+ • Since demands are not usually known  
+with certainty, the order quantities are probabilistic.  
+• To avoid shortages, a buffer stock is needed. 
+• Carrying stock in inventory has an associated cost: 
+ Funds to buy the items,
+ Renting of storage space,
+ Hiring guards.
+ 
+• An alternative to carrying high inventory is to make more frequent reviews. 
+This has an associated cost: 
+ The ordering cost.
+ Delivery.
+ Expiry date in some items.
+The total cost (or total profit) of an inventory system is the measure of performance. The 
+decision maker can control the maximum inventory  level, M, and the length of the cycle, 
+N. What effect does changing N have on the various costs? 
+ 
+• Events in an (M, N) inventory system are: 
+ Demand for items,
+ Review of the inventory,
+\n===== PAGE 45 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+44  
+ Receipt of an order at the end of each review.
+4.2   Simulation of Inventory System 
+Simulation of an (M, N) Inventory System: 
+• The problem is to estimate, by simulation, the average ending units in 
+inventory and the number of days when a shortage condition occurs. This 
+helps us to choose a good (M, N). 
+• Given that: 
+ The distribution of the number of units demanded per 
+day.
+ The distribution of the lead time.
+ 
+Example: Suppose that the maximum inventory level, M, is 11 units and the periodic 
+review length , N , is 5 days. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 46 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+45 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 47 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+46  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 48 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+47 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 49 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+48  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 50 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+49 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Performance analysis: 
+• Based on five cycles of simulation, the average ending inventory is 
+approximately 3.5 (88 ÷ 25) units. 
+• On 2 of 25 days a shortage condition existed. 
+• For large number of cycles, the computer is used. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 51 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+50  
+Chapter 5 
+5. Random-Number Generation 
+Random-number generation is a fundamental concept in simulation and computer 
+science, essential for creating unpredictability and variability in simulations. While 
+computers inherently operate deterministically, they can generate sequences of 
+numbers that appear random through various algorithms. 
+5.1 introduction 
+• Random numbers are central in applications such as simulations, electronic 
+games (e.g. for procedural generation), and cryptography. 
+• A simulation of any system or process in which there are inherently  random 
+components requires a method of generating or obtaining numbers that are 
+random, in some sense. For example, the queueing and inventory models of 
+Chaps. 3 and 4 required interarrival times, service times, demand sizes, etc. 
+• A random number generator  (RNG) is any mechanism that produces 
+independent random numbers. The term independent implies that the 
+probability of producing any given random number remains the same each time 
+a number is produced. 
+• A sequence of random numbers 𝑅���1,���𝑅���2,���…���,��� must have two important 
+statistical properties: 
+o Uniformity, 
+o Independence. 
+Uniformity  
+• Random Number, 𝑅���𝑖���, must be independently drawn from a uniform 
+distribution with probability density function (pdf): 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 52 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+51 
+ 
+ 
+ 
+ 
+ 
+2- if we change the value of α and b 
+ 
+Independence  
+• In true random numbers, if you have a random number, the next random 
+number is always unpredictable. 
+• Random processes are said to be nondeterministic. 
+• While, computers, on the other hand, are deterministic. Therefore, arithmetic 
+methods are used to generate random numbers to be implemented on the 
+computer. 
+• By definition, a true random number cannot be predicted. Numbers produced 
+by a random number generator are calculated, and a calculated number is 
+predictable. Thus, the numbers created by a  random number  generator are 
+often referred to as pseudorandom numbers (PRNs). 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 53 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+52  
+5.2 Generation of PRNs  
+There are numerous methods that can be used to generate random values. Some 
+important considerations concerning these methods or routines include speed of 
+execution, portability, replicability, numbers produced must be statistically independent, 
+period of the produced random sequence should be long, and technique used should not 
+require large memory space. 
+The Routine Should Be Fast 
+Individual computations are inexpensive, but a simulation may require many millions 
+of random numbers. 
+Portable To Different Computers 
+Ideally to  different programming languages. This ensures the program produces same 
+results. 
+Have Sufficiently Long Cycle 
+The cycle length, or period represents the length of random number sequence 
+before previous numbers begin to repeat in an earlier order. 
+Replicable 
+Given the starting point, it should be possible to generate the same set of random 
+numbers, completely independent of the system that is being simulated. 
+5.3 Techniques for PRNG 
+• The Middle-Square (midsquare) Method. (1949) 
+• Linear-Congruential Generation (LCG). (1951-1958) 
+• Mersenne Twister (MT). (1998) 
+• Philox. (2011) 
+• 64-bit MELG. (2018) 
+• Squares RNG (Philox 4x32-10). (2020) 
+5.3.1 Middle-Square (midsquare) Method 
+• The first such arithmetic generator, proposed in the 1949s, is the famous 
+midsquare method. 
+• To generate a sequence of n-digit pseudorandom numbers, an n-digit starting 
+value is created and squared, producing a 2n-digit number. If the result has 
+fewer than 2n digits, leading zeroes are added to compensate. The middle n 
+digits of the result would be the next number in the sequence and returned 
+as the result. This process is then repeated to generate more numbers. 
+ \n===== PAGE 54 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+53 
+• The seed value used to initialize an PRNG. 
+• Here, we used 6-digits PRN. 
+• The value of n must be even in order for the method 
+ to work. If the value of n is odd then there  
+will not necessarily be a uniquely defined 
+ 'middle n-digits' to select from.                                   
+• Consider the following: If a 3 -digit number is squared it can yield a 6 -digit 
+number (eg: 5402��� = 291600). 
+• If there were to be a middle three digit that would leave 6��� −��� 3��� =��� 3��� digits to 
+be distribute d to the left and right of the middle. It is impossible to evenly 
+distribute these digits equally on both sides of the middle number and 
+therefore there are no 'middle digits.' It is acceptable to pad the seeds with 
+zeros to the left in order to create an even valued n-digit (eg: 540 → 0540). 
+• For a generator of n-digit numbers, the period can be no longer than 8𝑛���. 
+• If the middle n digits are all zeroes, the generator then outputs zeroes 
+forever . 
+• If the first half of a number in the sequence is zeroes, the subsequent 
+numbers will be decreasing to zero. 
+• The middle-squared method can also get stuck on a number  other than zero. 
+For 𝑛������ =��� 4, this occurs with the values 0100, 2500, 3792, and 7600. 
+Other seed values form very short repeating cycles, e.g., 0540 → 2916 → 5030 → 
+3009. These phenomena are even more obvious when 𝑛������=���2, as none of the 100 
+possible seeds generates more than 14 iterations without reverting to 0, 10, 50, 60, or 
+a 24↔57 loop. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 55 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+54  
+5.3.2 Linear Congruential Generators (LCG) 
+Many random-number generators in use today  are linear congruential generators 
+(LCGs), introduced by Lehmer (1951). A sequence of integers 𝑍���1, 𝑍���2, . . . is defined by 
+the recursive formula.     
+.  
+ 
+ 
+ 
+Where, c: increment (Nonnegative integer <��� 𝑚���) 
+a:���multiplier���(Nonnegative integer <��� 𝑚���) 
+𝒁���𝟎������is the seed, nonnegative integer. 
+ 
+ 
+ 
+ 
+  
+ 
+𝑍���1 = 5𝑍���0 + 3 mod 16 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 56 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+55 
+• the length of a cycle is 16 
+• The length of a cycle is called the period of a generator. The period is at 
+most 𝒎������called full period. 
+The LCG has full period if and only if the following three conditions hold: 
+1 If the modulus m is relatively prime to the increment c. 
+2 If q is a prime number that divides m, then q divides 𝑎������−���1. 
+3 If 4 divides m, then 4 divides 𝑎������−���1. 
+a. For 𝑐������ >��� 0���(called mixed LCGs), 
+b. For 𝑐������ =���0���(called multiplicative LCGs). 
+mixed LCGs 
+• For a large period and high density of the 𝑈���𝑖���’s��� on [0, 1], we want 𝑚������ to be 
+large. A choice of 𝑚������that is good in all these respects is 𝑚������ =��� 2𝑏���, where 𝑏������
+is the number of bits (binary  digits) in a word on the computer being 
+used that are available for actual data storage. 
+• For example, most computers and compilers have 32 -bit words,  the 
+leftmost bit being a sign bit, so b = 31 and 𝑚���=��� 231��� >���2.1 billion. 
+multiplicative LCGs  
+• Multiplicative LCGs cannot have full period since the first condition cannot 
+be satisfied. As we shall see, however, it is possible to obtain period  
+(𝑚������ −���1)���if 𝑚������and 𝑎������ are chosen carefully. (Note: 𝑚������ is a prime) 
+• As with mixed generators, it’s still computationally efficient to choose 𝑚������ =���
+2𝑏���. However, it can be shown that in this case the period is at most 2𝑏���−2, 
+that is, 𝑚���/4. 
+Example: 
+Using the multiplicative congruential method, find the period of the generator for 
+𝑎������ =���13, 𝑚������ =���26��� =��� 64���and 𝑋���0��� =��� 1,2,3���and���4. 
+ 
+ 
+ 
+ 
+ 
+Seed Selection  
+• In general, the seed value used to initialize an RNG should  not affect the 
+results of the simulation. However, a wrong combination of a seed and a 
+random generator may lead to erroneous conclusions. 
+• If the RNG has a  full period and only  one random variable is required, any 
+seed value is as good as any other. However, care is required in choosing 
+seeds for simulation requiring random numbers for more than one 
+variable. Such types of simulation are often called multistream simulations. 
+\n===== PAGE 57 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+56  
+• Most simulations are multistream simulations. For example, simulation of 
+a single queue such as a bank with a single teller requires generating 
+random arrival and random service times.  This simulation would require 
+two streams of random numbers: one for interarrival times and other for 
+service times. 
+Recommendations for seed selection  
+• Do not use zero. This can make certain generators produce a sequence of 
+zeros. 
+• Do not use randomly selected seeds. 
+• Do not use the same seed and the same random number generator to 
+obtain samples of different input parameters (for example arrival times and 
+service times) because the resulting samples may be strongly correlated. 
+• Avoid using even values as seeds, because this results to a decrease in 
+the period of certain random number generators. 
+• When replicating a simulation run, use different seeds. 
+ 
+5.4 Tests of PRNG 
+The properties of random numbers: Uniformity and Independence. Number of 
+tests can be performed to check these properties been achieved or not. 
+• Frequency Test: Uses the Kolmogorov -Smirnov or the Chi -square test to 
+compare the distribution of the set of numbers generated to a uniform 
+distribution. 
+• Autocorrelation Test: Tests the correlation between numbers and compares 
+the sample correlation to the expected correlation, zero. 
+ 
+ 
+ 
+ 
+ 
+ 
+In testing for uniformity, the hypotheses are as follows: 
+\n===== PAGE 58 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+57 
+The null hypothesis, 𝐻0, reads that the numbers are distributed uniformly on the interval [0, 
+1]. Failure to reject the null hypothesis means that evidence of nonuniformity has not been 
+detected by this test. This does not imply that further testing of the generator for uniformity 
+is unnecessary. 
+For each test, a level of significance 𝛼 must be stat ed. The level 𝛼 is the 
+probability of rejecting the null hypothesis when the null hypothesis is true: 
+ 
+The decision maker sets the value of 𝛼 for any test. 
+5.4.1 Kolmogorov-Smirnov (K-S) Test 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 59 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+58  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+For testing against a uniform cdf, the test procedure follows these steps: 
+Step1:  Rank the data from smallest to largest. Let   denote 𝑖th smallest observation, so 
+that 𝑅1 ≤ 𝑅2 ≤ ⋯ 𝑅𝑁 
+ 
+ 
+ 
+ 
+Step5: Locate the critical value 𝐷���𝛼���in the K -S Table for the specified significance 
+level 𝛼������ and the sample size 𝑁���. 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 60 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+59 
+Step6: If the sample statistic 𝐷 is greater than the critical value 𝐷𝛼, the null 
+hypothesis is rejected. If 𝐷 ≤��� 𝐷𝛼, conclude that we fail to reject the null 
+hypothesis and these PRNs can be accepted according to K-S test. 
+ 
+Example – (K-S) Test  
+Suppose 5 generated numbers are 0.44, 0.81, 0.14, 0.05, 0.93. For the specified 
+significance level 𝛼������ =���0.05. 
+The answer: 
+𝑵������=���𝟓���,���𝜶������=���𝟎���.���𝟎���𝟓������and������.𝟎���𝟓������ =���𝟎���.���𝟓���𝟔���𝟓��� 
+First, the numbers must be sorted from smallest to largest. 
+ 
+ 
+ 
+ 
+ 
+ 
+𝑫���+��� =��� 𝟎���.���𝟐���𝟔��� 
+𝑫���−��� =��� 𝟎���.���𝟐���𝟏��� 
+ 
+Since the computed value, 0.26, is less than the critical value, 0.565, the hypothesis that 
+the distribution of the generated numbers is the uniform distribution is “failed to reject". 
+                                                                                          𝐷���𝛼������ =���0.565 
+5.4.2 Chi-Square ( x 2) Test 
+We have 𝑁 generated PRNs are 𝑅1, 𝑅2, … , 𝑅𝑁. 
+Step1: We divide [0, 1) into 𝑘 subintervals of equal length (i.e., Classes). (As a general 
+rule, 𝑘 should be at least 100) 
+Step2: Null hypothesis 
+Uniformity 
+\n===== PAGE 61 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+60  
+Step3: Chi-square test uses the sample statistic: 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 62 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+61 
+ 
+Example – ( ) Test  
+ 
+ 
+ 
+ 
+ 
+The answer: 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 63 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+62  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 64 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+63 
+5.4.3 Autocorrelation 
+Correlation between a signal and itself signals for detecting dependency. Efficient 
+calculation of correlation coefficient between  two sequences (listed in time 
+order of collection) 
+(𝑖), (𝑖), where 𝑖 = 1, 2, … , 𝑛. 
+ 
+Efficient calculation of correlation coefficient for a sequence (𝑖), where 𝑖 = 1, 2, … , 𝑛. 
+ 
+ 
+ 
+If the samples are independent,  then all the values should be theoretically zero. But in 
+practice we can say: 
+• Small values (close to zero) indicate independence. 
+• Large values (close to 1) indicate dependence. 
+Example:   Independence  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 65 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+64  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Another for Autocorrelation 
+As an example, consider the following sequence of numbers, read from left to 
+right: 
+ 
+From a visual inspection, these numbers appear random, and they would 
+probably pass all the tests presented to this point. However, an examination of 
+the 5th, 10th, 15th (every five numbers beginning with the fifth), and so on, 
+indicates a very large number in that position. 
+ 
+\n===== PAGE 66 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+65 
+The test to be described shortly requires the computation of the autocorrelation 
+between every 𝓁������ numbers (𝓁������ is also known as the  lag), starting with the 𝑖���th 
+number. Thus, the autocorrelation 
+𝜌𝑖𝓁��� between the following numbers would be of interest: 
+𝑅���𝑖���,���𝑅���𝑖���+𝓁���,���𝑅���𝑖���+2𝓁���,���…���,���𝑅���𝑖���+(𝑀���+1)𝓁���. 
+The value 𝑀������ is the largest integer such that 𝑖������ +��� (𝑀������ +��� 1)≤��� 𝑁���, where 𝑁������ is the 
+total number of values in the sequence. 
+ 
+ 
+A nonzero autocorrelation implies a lack of independence, so the following 
+two-tailed test is appropriate: 
+ 
+ 
+ 
+\n===== PAGE 67 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+66  
+After computing 𝑍���0, do not reject the null hypothesis of independence if  −𝑧𝛼/2��� ≤���𝑍0 ≤���
+𝑧𝛼/2��� where 𝛼������ is the level of significance and 𝑧���𝛼���/2��� is obtained from the following 
+Table. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 68 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+67 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Example:  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 69 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+68  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 70 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+69 
+ 
+Chapter 6 
+6. Input modeling  
+Inputs are the independent variables in the system: 
+- Customer inter -arrival time periods  in a single service facility is an 
+input. It’s a continuous random variable since the period could be any 
+value between two limits. 
+- The demand sizes and for an inventory system is an input. It’s a 
+discreet random variable since the demand size can take only s pecific 
+values. 
+- Input models provide the driving force for a simulation model. 
+- One of the biggest tasks in solving a real problem. 
+- An important factor in controlling simulation quality. 
+ 
+6.1 Data collection  
+ If a simulation product does not have good statistical- analysis features, then 
+it is impossible to obtain correct results from a simulation study. 
+1 The software must have a good random-number 
+generator. 
+2 Each source of randomness in the system of interest 
+should be represented in the simulation mod el by a 
+probability distribution. 
+ Making independent runs of the simulation model. (e.g., Each run uses separate 
+sets of different random numbers) and output data analysis. 
+ 
+- If a simulation product does not have good  statistical- analysis 
+features, then it is impossible to obtain correct results from a 
+simulation study. 
+1 The software must have a good random-number \n===== PAGE 71 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+70  
+generator. 
+2 Each source of randomness in the system of interest should 
+be represented in the simulation model by a probability 
+distribution. 
+3 Making independent runs of the simulation model. 
+(e.g., Each run uses separate sets of different random 
+numbers) and output data analysis. 
+ 
+ 
+Probability Distribution: 
+ If  it  is  possible  to  find  a  standard 
+distribution (e.g., Uniform, Poisson, Exponential, Normal) that is a 
+good model for a particular source of randomness, then this 
+distribution should be used in the model. 
+ If a theoretical distribution cannot be found that is a good representation 
+for a source of randomness, then an empirical (or user-defined) distribution 
+based on the data should be used. 
+Which is Better? 
+ It is preferring to use a standard theoretical distribution than an empirical (or user-
+defined) distribution. 
+- Even when model structure is valid simulation results can be 
+misleading, if the input data is: 
+ Inaccurately collected. 
+ Inappropriately analyzed. 
+ Not representative of the environment. 
+- If we model an existing system, we collect data from the real system 
+(inter-arrival time or the demand size as examples). Then, use the 
+collected data to feed the model. 
+- If the data is not available, experts guided guessing is our way to 
+choose a suitable theoretical distribution then build the random 
+number generator to generate the input. 
+ \n===== PAGE 72 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+71 
+6.2 Useful Probability Distributions. 
+Probability distributions play a fundamental role in modeling uncertainty and variability in 
+various fields, including statistics, engineering, finance, and simulation. Here are some 
+useful probability distributions along with their applications: 
+1. Uniform Distribution: 
+Description: All outcomes within a range are equally likely. 
+Applications: Generating random numbers for simulations, modeling scenarios with equal 
+likelihood of occurrence. 
+2. Normal (Gaussian) Distribution: 
+Description: Bell-shaped curve characterized by its mean and standard deviation. 
+Applications: Modeling natural phenomena, such as heights, weights, and IQ scores; 
+statistical inference; financial modeling. 
+3. Exponential Distribution: 
+Description: Describes the time between events in a Poisson process, where events occur 
+continuously and independently at a constant average rate. 
+Applications: Modeling waiting times, such as inter-arrival times in queuing systems, 
+service times in inventory systems, and failure times in reliability analysis. 
+4. Poisson Distribution: 
+Description: Models the number of events occurring in a fixed interval of time or space, 
+given a known average rate of occurrence. 
+Applications: Counting rare events, such as arrivals in a queuing system, defects in a 
+manufacturing process, or occurrences of rare diseases. 
+5. Binomial Distribution: 
+Description: Models the number of successes in a fixed number of independent Bernoulli 
+trials, where each trial has the same probability of success. 
+Applications: Modeling outcomes of binary events, such as coin flips, success/failure 
+experiments, or the number of defective items in a sample. 
+6. Geometric Distribution: 
+Description: Models the number of trials needed to achieve the first success in a sequence 
+of independent Bernoulli trials. 
+Applications: Modeling waiting times for the occurrence of the first success, such as the 
+number of trials until the first defective item is found in a sample. 
+7. Beta Distribution: 
+Description: Continuous probability distribution defined on the interval [0, 1], 
+characterized by shape parameters α and β. 
+Applications: Modeling proportions, such as success rates in Bayesian inference, 
+conversion rates in A/B testing, or probabilities in decision-making. 
+8. Gamma Distribution: 
+ \n===== PAGE 73 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+72  
+Description: Generalization of the exponential distribution, often used to model waiting 
+times or durations. 
+Applications: Modeling time until multiple events occur, such as the sum of several 
+exponential waiting times in queuing theory or reliability analysis. 
+9. Log-Normal Distribution: 
+ 
+Description: Distribution of a random variable whose logarithm is normally distributed. 
+Applications: Modeling skewed data, such as financial returns, stock prices, or sizes of 
+biological populations. 
+Continuous Distributions: 
+ • Uniform.  
+• Exponential.  
+• Gamma.  
+• Normal (Gaussian). 
+ 
+Continuous Distributions(Uniform ): 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 74 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+73 
+Continuous Distributions (Exponential): 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 75 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+74  
+Discrete Distributions: 
+- Discrete Uniform. 
+- Geometric. 
+- Poisson. 
+1- Discrete Distributions (Discrete Uniform) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+2- Discrete Distributions (Geometric) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 76 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+75 
+3- Discrete Distributions (poisson) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+6.3 Choosing a standard theoretical distribution: 
+1 Select the type (family) of the distribution. 
+2 Estimate the parameters of the selected family using the collected data. 
+3 Test the selected distribution. 
+ Heuristic (Graphical Comparison) test. 
+ Goodness-of-Fit test (Anderson-Darling (AD), K-S, and Chi-square 
+tests). 
+Choose the suitable distribution using: 
+1 Summary Statistics. 
+2 Histogram. 
+3 Quantile-Quantile (𝑞���-𝑞���) Plot. 
+4 Boxplot. 
+5 {Others …} 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 77 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+76  
+Summary Statistics 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 78 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+77 
+For example: 
+ If the median is equal or near equal to the mean, this indicates 
+symmetric, (e.g., normal) distribution. 
+ If the coefficient of variation (cv) is close to 1 this indicates 
+exponential distribution because its cv is 1. 
+Example1 – Summary Statistics  
+A simulation model was developed for a drive -up banking facility, and data were 
+collected on the arrival pattern for cars. Over a fixed 90-minute interval, 220 cars 
+arrived, and we noted the  (continuous) interarrival time 𝑋���𝑖������ (in minutes) 
+between cars 𝑖������and 𝑖������+���1, for 𝑖������ =���1,���2,���…���,���219. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 79 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+78  
+6.4 Histogram 
+To make a histogram, we break up the range of values covered by    the   data   
+into 𝑘������ disjoint adjacent intervals [𝑏���0,���𝑏���1),���[𝑏���1,���𝑏���2),���.���.���.���,���[𝑏���𝑘���−1,���𝑏���𝑘���). 
+All the intervals should be the same width ∆𝑏���, which might necessitate  throwing 
+out a few extremely large or small 𝑋���𝑖���’s��� to avoid getting an unwieldy -looking 
+histogram plot. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ The number of intervals 𝑘������may be chosen according to the following formula: 
+However, in general, we do not believe that such rules are very useful. We recommend 
+trying several different values of ∆𝑏 and choosing the smallest one that gives a “smooth” 
+histogram. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 80 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+79 
+Example 1: histogram 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+[0,���0.25),���[0.25,���0.5),���[0.���5,���0.75),���[0.75,���1), 
+[1,���1.25),���[1.25,���1.5),���[1.5,���1.75),��� [1.75,���2), 
+ 
+ 
+ 
+\n===== PAGE 81 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+80  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+ 
+ 
+\n===== PAGE 82 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+81 
+Quantile-Quantile (𝒒���-𝒒���) plot  
+When there is a small number of data points, say, 30 or fewer, a histogram is not 
+as useful for evaluating the fit of the chosen distribution. Further, our perception 
+of the fit depends on the widths of the histogram intervals. But, even if the 
+intervals are well chosen, grouping data into cells makes it difficult to compare a 
+histogram to a continuous probability density function. A quantile-quantile (𝑞���-𝑞���) 
+plot is a useful tool for evaluating distribution fit, one that does not suffer from 
+these problems. 
+ 
+A quantile-quantile (𝑞���-𝑞���) plot is a probability plot, which is a graphical method 
+for comparing two probability distributions  by plotting their quantiles against 
+each other. 
+ 
+We plot ( x, y), where x’s are observed values (observed data quantiles) and y’s 
+are the theoretical values (theoretical quantiles). If we select an appropriate 
+family of theoretical distributions the plot points ( x, y) will be approximately a 
+straight line. On the other hand, if the assumed distribution is inappropriate, the 
+points will deviate from a straight line. 
+Example: A robot is used to install the doors on auto mobiles along an assembly 
+line. It was thought that the installation times followed a normal distribution. The 
+robot is capable of measuring installation times accurately. A sample of 20 
+installation times was automatically  taken by  the robot, with the following 
+results, where the values are in seconds: 
+ 
+ 
+ 
+ 
+The observations are now ordered from smallest to largest as follows: 
+ 
+   
+\n===== PAGE 83 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+82  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Boxplot  
+Is a way of graphically depicting groups of numerical data through their five 
+number summaries: 
+1) Smallest observation. 
+2) 1st Quartile = Lower Quartile = 𝑄���1. 
+3) 2nd Quartile = Median Quartile = 𝑄���2. 
+4) 3rd Quartile = Upper Quartile = 𝑄���3. 
+5) Largest observation. 
+ 
+\n===== PAGE 84 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+83 
+Boxplot 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 85 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+84  
+ 
+Example1 – Boxplot  
+Create a boxplot for the following data set of 14 numbers:  
+1, 30, 6, 7.2, 4, 8, 9, 10, 6.8, 8.3, 2, 2, 10, 1 
+ 
+ 
+1) Smallest observation= 1 
+2) 1st Quartile = Lower Quartile = 𝑄���1= 2  
+3) 2nd Quartile = Median Quartile = 𝑄���2= 6.8+7.2  / 2 = 7 
+4) 3rd Quartile = Upper Quartile = 𝑄���3= 9  
+5) Largest observation = 30 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 86 =====\n  
+ لا یجوز نسخ او تصویر ھذا المحتوي 
+85 
+Example2 – Boxplot  
+Create a boxplot for the following data set of 11 numbers: 150, 130, 160, 
+170, 140, 80, 190, 100, 160, 160, 130 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n===== PAGE 87 =====\nلا یجوز نسخ او تصویر ھذا المحتوي 
+86 
+ 
+ 
+References  
+1) Banks, J. (2005). Discrete event system simulation. Pearson 
+Education India. 
+2) Law, A. M., Kelton, W. D., & Kelton, W. D. (2007). Simulation 
+modeling and analysis (Vol. 3). New York: Mcgraw-hill. 
+3) Downey, A. B. (2023). Modeling and Simulation in Python: An 
+Introduction for Scientists and Engineers. No Starch Press. 
+4) Chaturvedi, D. K. (2017). Modeling and simulation of systems 
+using MATLAB and Simulink. CRC press.  

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نمذجة ومحاكاة — دليل دراسة تفاعلي</title>
+  <meta name="description" content="دليل تفاعلي للفصول 1–6: مقدمة، احتمالات، طوابير، مخزون، توليد أرقام عشوائية، نمذجة مدخلات. شرح عربي/إنجليزي واختبارات." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<!-- ===== SPLASH SCREEN ===== -->
+<div id="splash-screen">
+  <div class="splash-content">
+    <div class="splash-icon">📐</div>
+    <h1 class="splash-title">Modeling &amp; Simulation</h1>
+    <p class="splash-subtitle" dir="rtl">نمذجة ومحاكاة — دليل الدراسة التفاعلي</p>
+    <div class="splash-loader">
+      <div class="loader-bar"></div>
+    </div>
+    <p class="splash-hint" dir="rtl">جاري تحميل دليل الدراسة…</p>
+  </div>
+</div>
+
+<!-- ===== MAIN APP ===== -->
+<div id="app" class="hidden">
+
+  <!-- SIDEBAR -->
+  <nav id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <span class="logo-icon">📐</span>
+        <div>
+          <span class="logo-title">M&amp;S Guide</span>
+          <span class="logo-sub" dir="rtl">نمذجة ومحاكاة</span>
+        </div>
+      </div>
+      <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="progress-label">
+        <span>Progress</span>
+        <span id="progress-pct">0%</span>
+      </div>
+      <div class="progress-bar-outer">
+        <div class="progress-bar-inner" id="progress-bar"></div>
+      </div>
+    </div>
+
+    <ul class="chapter-nav" id="chapter-nav">
+      <!-- populated by JS -->
+    </ul>
+
+    <div class="sidebar-footer">
+      <button id="quiz-mode-btn" class="btn-quiz-mode">
+        <span>🎯</span> Quiz Mode
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content" class="main-content">
+
+    <!-- TOP BAR -->
+    <header class="top-bar">
+      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu">☰</button>
+      <div class="top-bar-chapter" id="top-bar-chapter">Chapter 1 — Introduction &amp; Systems</div>
+      <div class="top-bar-actions">
+        <button id="theme-toggle" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+        <button id="lang-toggle" class="icon-btn" title="Toggle Arabic translation" aria-label="Toggle language">🌐</button>
+      </div>
+    </header>
+
+    <!-- CONTENT AREA -->
+    <div class="content-wrapper" id="content-wrapper">
+      <!-- Concept Cards rendered here -->
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <div class="bottom-nav">
+      <button id="prev-btn" class="nav-btn" disabled>← Previous</button>
+      <div class="chapter-dots" id="chapter-dots"></div>
+      <button id="next-btn" class="nav-btn">Next →</button>
+    </div>
+  </main>
+
+</div>
+
+<!-- ===== QUIZ MODAL ===== -->
+<div id="quiz-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="quiz-title">
+  <div class="modal-box">
+    <button class="modal-close" id="quiz-close" aria-label="Close quiz">✕</button>
+    <div class="modal-header">
+      <h2 id="quiz-title">Quiz Mode — All Chapters</h2>
+      <p id="quiz-subtitle">Test your knowledge!</p>
+    </div>
+    <div id="quiz-body" class="quiz-body">
+      <!-- quiz rendered here -->
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOAST NOTIFICATION ===== -->
+<div id="toast" class="toast hidden" role="alert" aria-live="polite"></div>
+
+<script src="courseData.js"></script>
+<script src="scripts.js"></script>
+</body>
+</html>
